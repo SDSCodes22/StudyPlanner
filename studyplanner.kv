@@ -1,0 +1,345 @@
+#: import Factory kivy.factory.Factory
+<MyPopup@Popup>
+    auto_dismiss: True,
+    size_hint: None, None 
+    size: 740, 300
+    title: "Alert"
+    background_color: (0.408, 0.714, 0.949, 1)
+    message: message
+    BoxLayout:
+        canvas.before:
+            Color:
+                rgba: 0.31, 0.349, 0.478, 1
+            RoundedRectangle:
+                pos: (60, 600)
+                size: (800, 350)
+                radius: [24]
+        size_hint: None, None 
+        size: 740, 300
+        orientation: "vertical"
+        Label:
+            id: message
+            text:"Sample Text"
+            font_size: 36
+            font_name: "Apercu Mono"
+
+        SecondaryRoundedButton: 
+            text: "Close"
+            font_name: "Apercu Mono"
+            font_size: 36
+            on_release: root.dismiss()
+
+<StudyPopup@Popup>
+    auto_dismiss: False
+    size_hint: None, None 
+    size: 740, 800
+    title: "ZZZ..."
+    background_color: (0.408, 0.714, 0.949, 1)
+
+    studying_now_label: studying_now_label
+    topic_studying_now: topic_studying_now
+    est_time_label: est_time_label
+    elapsed_time_label: elapsed_time_label
+    finish_btn: finish_btn
+
+    BoxLayout:
+        canvas.before:
+            Color:
+                rgba: 0.31, 0.349, 0.478, 1
+            RoundedRectangle:
+                pos: (40, 350)
+                size: (800, 750)
+                radius: [24]
+        size_hint: None, None 
+        size: 700, 600
+        orientation: "vertical"
+        spacing: 20
+        padding: 30
+
+        # Represents the studying now text
+        BoxLayout:
+            size_hint: 1, 0.1
+            Label:
+                id: studying_now_label
+                text: "Studying: Maths"
+                font_name: "Apercu Mono"
+                font_size: 32
+                halign: "left"
+                size_hint: 1, 1
+        Label:
+            id: topic_studying_now
+            text: "Topic"
+            font_name: "Apercu Mono"
+            font_size: 84
+        Label:
+            id: est_time_label
+            text: "Total Estimated Time: 20 mins"
+            font_name: "Apercu Mono"
+            font_size: 32
+        # Some Spacing
+        Label: 
+            size_hint: 1, 0.05
+        
+        # Elapsed Time
+        BoxLayout:
+            Label:
+                font_name: "Apercu Mono"
+                font_size: 48
+                text: "Elapsed Time:"
+            Label: 
+                id: elapsed_time_label
+                font_name: "Apercu Mono"
+                font_size: 48
+                text: "00:00:00"
+        
+        # Spacing
+        Label: 
+            size_hint: 1, 0.05
+
+        # Submit Button
+        RoundedButton:
+            id:finish_btn
+            font_name: "Apercu Mono"
+            font_size: 48
+            text: "Finish"
+
+<ConfidencePopup@Popup>
+    auto_dismiss: False
+    size_hint: None, None 
+    size: 740, 350
+    title: "Finalize!"
+    background_color: (0.408, 0.714, 0.949, 1)
+
+    confidence_textinput: confidence_textinput
+    finalize_btn: finalize_btn
+
+    BoxLayout:
+        canvas.before:
+            Color:
+                rgba: 0.059, 0.11, 0.278, 1
+            RoundedRectangle:
+                pos: (40, 650)
+                size: (800, 380)
+                radius: [24]
+        size_hint: None, None 
+        size: 700, 325
+        orientation: "vertical"
+        spacing: 20
+        padding: 30
+
+        Label:
+            font_name: "Apercu Mono"
+            font_size: 48
+            text: "Finalize Study Session"
+        
+        BoxLayout:
+            size_hint: 1, 1
+            padding: 15
+            spacing: 15
+
+            TextInput:
+                id:confidence_textinput
+                hint_text: "Rate Confidence (1-10)"
+                font_name: "Apercu Mono"
+                font_size: 32
+                padding: 25
+                size_hint:0.7, 1
+                multiline: False
+                background_active: 'assets/texteditbg.png'
+                background_normal: 'assets/texteditbg.png'
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 0.41, 0.449, 0.578, 1
+
+            SecondaryRoundedButton:
+                id:finalize_btn
+                text: "Finalize"
+                font_name: "Apercu Mono"
+                font_size: 32
+                size_hint: 0.3, 1
+
+<MyRoot>:
+    # Some IDs to define
+    study_btn: study_btn
+    study_next_label:study_next_label
+    topic_to_study: topic_to_study
+    add_topic_textinput: add_topic_textinput
+    add_topic_subject_spinner: add_topic_subject_spinner
+    est_time_textinput: est_time_textinput
+    studied_today_label: studied_today_label
+    subject_graph: subject_graph
+    add_subject_textinput: add_subject_textinput
+    subject_study_next_spinner: subject_study_next_spinner
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 15
+        padding: 20
+        canvas.before:
+            Color:
+                rgba: 0.059, 0.11, 0.278, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        RoundedButton:
+            id: study_btn
+            text: "Study"
+            font_size: 96
+            font_name: "Apercu Mono"
+            size_hint: 1, 0.32
+            on_release: root.open_study_popup()
+        
+        BoxLayout:
+            size_hint:1, 0.05
+            orientation:"horizontal"
+            Label:
+                id:study_next_label
+                text:"Study Next: "
+                halign: "right"
+                size_hint: 0.2, 1
+                font_size:30
+                font_name: "Apercu Mono"
+            Spinner:
+                id:subject_study_next_spinner
+                text:"Maths"
+                size_hint: 0.2, 1
+                background_normal: ''
+                background_color: (0.059, 0.11, 0.278, 1)
+                foreground_color: 1, 1, 1, 1
+                font_name: "Apercu Mono"
+                on_text: root.callback_select_subject_spinner(self.text)
+                values: ["Maths", "Maths", "Maths", "Maths", "Maths"]
+            # To keep it to the left
+            Label:
+                size_hint: 0.6, 1
+
+        Label:
+            id:topic_to_study
+            size_hint:1, 0.15
+            text:"[size=68]Linear Algebra[/size]     30 Min"
+            font_size: 24
+            font_name: "Apercu Mono"
+            markup:True
+        
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint: 1, 0.075
+            spacing: 20
+
+            TextInput:
+                id: add_topic_textinput
+                size_hint: 0.7, 1
+                hint_text: "Add Topic..."
+                foreground_color:(1, 1, 1, 1)
+                cursor_blink: True
+                input_type: "text"
+                multiline: False
+                font_name: "Apercu Mono"
+                font_size: 42
+                valign: "center"
+                padding: 25
+                background_normal: "assets/texteditbg.png"
+                background_active: "assets/texteditbg.png"
+                cursor_color: (0.557, 0.6, 0.741, 1)
+                
+            SecondaryRoundedButton:
+                size_hint: 0.3, 1
+                text: "Add"
+                font_name: "Apercu Mono"
+                font_size:36
+                foreground_color: 1,1,1,1
+                on_release: root.add_topic()
+        
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint: 1, 0.075
+            spacing: 20
+
+            Spinner:
+                id: add_topic_subject_spinner
+                size_hint: 0.6, 1
+                background_normal: "assets/texteditbg.png"
+                background_active: "assets/texteditbg.png"  
+                text: "Pick a subject..."
+                font_name: "Apercu Mono"
+                font_size: 42
+                foreground_color: 'white'
+                values: ['Maths', 'English', 'Irish']
+
+            TextInput:
+                id: est_time_textinput
+                size_hint: 0.4, 1
+                background_normal: "assets/smalltexteditbg.png"
+                background_active: "assets/smalltexteditbg.png" 
+                hint_text: "Est Time"
+                font_name: "Apercu Mono"
+                font_size: 42
+                padding: 25
+                valign:"center"
+                cursor_color: (0.557, 0.6, 0.741, 1)
+                foreground_color: 'white'
+        
+        BoxLayout:
+            orientation:"horizontal"
+            size_hint: 1, 0.05
+
+            Label:
+                text: "Studied Today:"
+                foreground_color: 'white'
+                font_name: "Apercu Mono"
+                font_size: 42
+            Label:
+                id: studied_today_label
+                text: "1 hour"
+                foreground_color: 'white'
+                font_name: "Apercu Mono"
+                font_size: 42
+        Image:
+            id: subject_graph
+            source: "assets/graph_temp.jpg"
+            size_hint: 1, 0.27
+        
+        TextInput:
+            id: add_subject_textinput
+            size_hint: 1, 0.08
+            background_normal: "assets/texteditbg.png"
+            background_active: "assets/texteditbg.png" 
+            hint_text: "Add Subject..."
+            font_name: "Apercu Mono"
+            font_size: 42
+            padding: 25
+            multiline: False
+            valign:"center"
+            cursor_color: (0.557, 0.6, 0.741, 1)
+            foreground_color: 'white'
+            on_text_validate: root.add_subject()
+
+<RoundedButton@Button>
+	background_color: (0,0,0,0)
+	canvas.before:
+		Color:
+			rgba: (0.31, 0.349, 0.478, 1)
+		RoundedRectangle:
+			size: self.size
+			pos: self.pos
+			radius:[58]
+        Color:
+            rgba: 0.51, 0.91, 0.549, 1
+        Line:
+            width: 7
+            rounded_rectangle: self.x, self.y, self.width, self.height, 58
+
+<SecondaryRoundedButton@Button>
+    background_color: (0,0,0,0)
+    canvas.before:
+        Color:
+            rgba: (0.408, 0.714, 0.949, 1)
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius:[24]
+        Color:
+            rgba: 0.31, 0.553, 0.78, 1
+        Line:
+            width: 2
+            rounded_rectangle: self.x, self.y, self.width, self.height, 24
